@@ -1,0 +1,5 @@
+"./Lab7.o"
+"./clock.o"
+"./tm4c123gh6pm_startup_ccs.o"
+"./wait.o"
+"../tm4c123gh6pm.cmd"

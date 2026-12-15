@@ -1,0 +1,289 @@
+******************************************************************************
+            TI ARM Clang Linker PC v5.1.1                      
+******************************************************************************
+>> Linked Fri Nov 20 13:00:57 2026
+
+OUTPUT FILE NAME:   <FinalProject1.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 0000052d
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00040000  0000086a  0003f796  R  X
+  SRAM                  20000000   00008000  00000828  000077d8  RW X
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    0000086c   0000086c    r-x
+  00000000    00000000    000005ce   000005ce    r-x .text
+  000005d0    000005d0    0000026c   0000026c    r-- .rodata
+  0000083c    0000083c    00000030   00000030    r-- .cinit
+20000000    20000000    00000828   00000000    rw-
+  20000000    20000000    00000800   00000000    rw- .stack
+  20000800    20000800    00000024   00000000    rw- .data
+  20000824    20000824    00000004   00000000    rw- .bss
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.text      0    00000000    000005ce     
+                  00000000    000002cc     Lab7.o (.text.main)
+                  000002cc    0000008a     Lab7.o (.text.gpiorxcall)
+                  00000356    00000074     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  000003ca    00000072     Lab7.o (.text.timer1op)
+                  0000043c    00000060     Lab7.o (.text.timer2op)
+                  0000049c    00000056     Lab7.o (.text.timerstop)
+                  000004f2    00000002     --HOLE-- [fill = 0]
+                  000004f4    00000038     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  0000052c    00000034            : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  00000560    00000018     wait.o (.text.waitMicrosecond)
+                  00000578    00000012     libc.a : memcpy_t2.S.obj (.text:TI_memcpy_small)
+                  0000058a    00000012            : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  0000059c    0000000e            : copy_decompress_none.c.obj (.text:decompress:none)
+                  000005aa    00000006     tm4c123gh6pm_startup_ccs.o (.text.ResetISR)
+                  000005b0    00000006     libc.a : exit.c.obj (.text:abort)
+                  000005b6    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  000005ba    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  000005be    00000002     --HOLE-- [fill = 0]
+                  000005c0    00000004     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
+                  000005c4    00000002     tm4c123gh6pm_startup_ccs.o (.text.FaultISR)
+                  000005c6    00000002     --HOLE-- [fill = 0]
+                  000005c8    00000002     tm4c123gh6pm_startup_ccs.o (.text.IntDefaultHandler)
+                  000005ca    00000002     --HOLE-- [fill = 0]
+                  000005cc    00000002     tm4c123gh6pm_startup_ccs.o (.text.NmiSR)
+
+.cinit     0    0000083c    00000030     
+                  0000083c    0000000c     (__TI_handler_table)
+                  00000848    0000000b     (.cinit..data.load) [load image, compression = lzss]
+                  00000853    00000001     --HOLE-- [fill = 0]
+                  00000854    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  0000085c    00000010     (__TI_cinit_table)
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.data      0    20000800    00000024     UNINITIALIZED
+                  20000800    00000004     Lab7.o (.data.begintimer)
+                  20000804    00000004     Lab7.o (.data.bitcount)
+                  20000808    00000004     Lab7.o (.data.bitnumrx)
+                  2000080c    00000004     Lab7.o (.data.nowticks)
+                  20000810    00000004     Lab7.o (.data.prevticks)
+                  20000814    00000004     Lab7.o (.data.signal)
+                  20000818    00000004     Lab7.o (.data.timerend)
+                  2000081c    00000004     Lab7.o (.data.txbitcount)
+                  20000820    00000004     Lab7.o (.data.waitcheck)
+
+.bss       0    20000824    00000004     UNINITIALIZED
+                  20000824    00000004     (.common:tempint)
+
+.stack     0    20000000    00000800     UNINITIALIZED
+                  20000000    00000004     libc.a : boot_cortex_m.c.obj (.stack)
+                  20000004    000007fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20000000    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    20000000    00000000     UNINITIALIZED
+
+.rodata    0    000005d0    0000026c     
+                  000005d0    0000026c     tm4c123gh6pm_startup_ccs.o (.rodata.g_pfnVectors)
+
+MODULE SUMMARY
+
+       Module                       code   ro data   rw data
+       ------                       ----   -------   -------
+    .\
+       Lab7.o                       1150   0         40     
+       tm4c123gh6pm_startup_ccs.o   12     620       0      
+       wait.o                       24     0         0      
+    +--+----------------------------+------+---------+---------+
+       Total:                       1186   620       40     
+                                                            
+    C:\ti\ccs2101\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv7em-ti-none-eabihf/c/libc.a
+       copy_decompress_lzss.c.obj   116    0         0      
+       autoinit.c.obj               56     0         0      
+       boot_cortex_m.c.obj          52     0         0      
+       copy_zero_init.c.obj         18     0         0      
+       memcpy_t2.S.obj              18     0         0      
+       copy_decompress_none.c.obj   14     0         0      
+       exit.c.obj                   6      0         0      
+       pre_init.c.obj               4      0         0      
+    +--+----------------------------+------+---------+---------+
+       Total:                       284    0         0      
+                                                            
+    C:\ti\ccs2101\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv7em-ti-none-eabihf/c/libsysbm.a
+       hostexit.c.obj               4      0         0      
+    +--+----------------------------+------+---------+---------+
+       Total:                       4      0         0      
+                                                            
+    C:\ti\ccs2101\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv7em-ti-none-eabihf/libclang_rt.builtins.a
+       aeabi_memcpy.S.obj           4      0         0      
+    +--+----------------------------+------+---------+---------+
+       Total:                       4      0         0      
+                                                            
+       Stack:                       0      0         2048   
+       Linker Generated:            0      47        0      
+    +--+----------------------------+------+---------+---------+
+       Grand Total:                 1478   667       2088   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 0000085c records: 2, size/record: 8, table size: 16
+	.data: load addr=00000848, load size=0000000b bytes, run addr=20000800, run size=00000024 bytes, compression=lzss
+	.bss: load addr=00000854, load size=00000008 bytes, run addr=20000824, run size=00000004 bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 0000083c records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+000005b6  C$$EXIT                       
+000005b7  HOSTexit                      
+000005ab  ResetISR                      
+00000579  TI_memcpy_small               
+20000800  __STACK_END                   
+00000800  __STACK_SIZE                  
+20000200  __STACK_TOP                   
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+0000085c  __TI_CINIT_Base               
+0000086c  __TI_CINIT_Limit              
+0000086c  __TI_CINIT_Warm               
+0000083c  __TI_Handler_Table_Base       
+00000848  __TI_Handler_Table_Limit      
+000004f5  __TI_auto_init_nobinit_nopinit
+00000357  __TI_decompress_lzss          
+0000059d  __TI_decompress_none          
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+00000000  __TI_static_base__            
+0000058b  __TI_zero_init_nomemset       
+000005c1  __aeabi_memcpy                
+000005c1  __aeabi_memcpy4               
+000005c1  __aeabi_memcpy8               
+ffffffff  __binit__                     
+UNDEFED   __mpu_init                    
+20000000  __stack                       
+20000000  __start___llvm_prf_bits       
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_bits        
+20000000  __stop___llvm_prf_cnts        
+0000052d  _c_int00_noargs               
+UNDEFED   _delay_cycles                 
+UNDEFED   _system_post_cinit            
+000005bb  _system_pre_init              
+000005b1  abort                         
+20000800  begintimer                    
+ffffffff  binit                         
+20000804  bitcount                      
+20000808  bitnumrx                      
+000005d0  g_pfnVectors                  
+000002cd  gpiorxcall                    
+00000001  main                          
+2000080c  nowticks                      
+20000810  prevticks                     
+20000814  signal                        
+20000824  tempint                       
+000003cb  timer1op                      
+0000043d  timer2op                      
+20000818  timerend                      
+0000049d  timerstop                     
+2000081c  txbitcount                    
+00000561  waitMicrosecond               
+20000820  waitcheck                     
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+00000000  __TI_static_base__            
+00000001  main                          
+000002cd  gpiorxcall                    
+00000357  __TI_decompress_lzss          
+000003cb  timer1op                      
+0000043d  timer2op                      
+0000049d  timerstop                     
+000004f5  __TI_auto_init_nobinit_nopinit
+0000052d  _c_int00_noargs               
+00000561  waitMicrosecond               
+00000579  TI_memcpy_small               
+0000058b  __TI_zero_init_nomemset       
+0000059d  __TI_decompress_none          
+000005ab  ResetISR                      
+000005b1  abort                         
+000005b6  C$$EXIT                       
+000005b7  HOSTexit                      
+000005bb  _system_pre_init              
+000005c1  __aeabi_memcpy                
+000005c1  __aeabi_memcpy4               
+000005c1  __aeabi_memcpy8               
+000005d0  g_pfnVectors                  
+00000800  __STACK_SIZE                  
+0000083c  __TI_Handler_Table_Base       
+00000848  __TI_Handler_Table_Limit      
+0000085c  __TI_CINIT_Base               
+0000086c  __TI_CINIT_Limit              
+0000086c  __TI_CINIT_Warm               
+20000000  __stack                       
+20000000  __start___llvm_prf_bits       
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_bits        
+20000000  __stop___llvm_prf_cnts        
+20000200  __STACK_TOP                   
+20000800  __STACK_END                   
+20000800  begintimer                    
+20000804  bitcount                      
+20000808  bitnumrx                      
+2000080c  nowticks                      
+20000810  prevticks                     
+20000814  signal                        
+20000818  timerend                      
+2000081c  txbitcount                    
+20000820  waitcheck                     
+20000824  tempint                       
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _delay_cycles                 
+UNDEFED   _system_post_cinit            
+
+[62 symbols]
